@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A Little Note for Bodty</title>
+<style>
+:root{--rose:#c77f88;--ink:#59464a;--cream:#fffaf7;--blush:#f7e9e7}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px;background:radial-gradient(circle at 15% 15%,#fff 0,transparent 34%),linear-gradient(145deg,#f8eeeb,#f3e2e1);color:var(--ink);font-family:Georgia,'Times New Roman',serif;overflow-x:hidden}
+.wrap{width:min(100%,520px);text-align:center;position:relative}.eyebrow{font:11px/1.5 Arial,sans-serif;letter-spacing:3px;text-transform:uppercase;color:#a98283;margin-bottom:18px}.title{font-size:clamp(30px,7vw,43px);font-weight:400;margin:0 0 12px}.sub{font:14px/1.7 Arial,sans-serif;color:#927c7d;margin:0 auto 32px;max-width:300px}
+#open-toggle{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}#open-toggle:checked~.envelope-button{display:none}#open-toggle:checked~.letter{display:block}.envelope-button{border:0;background:transparent;cursor:pointer;padding:12px;display:block;margin:0 auto;transition:transform .25s}.envelope-button:hover{transform:translateY(-5px)}.envelope{width:230px;height:155px;position:relative;margin:auto;background:#e8c9c6;border-radius:5px;box-shadow:0 18px 35px #9e737333;overflow:hidden}.envelope:before{content:"";position:absolute;inset:0;background:#f0d8d4;clip-path:polygon(0 0,50% 58%,100% 0);z-index:3;transform-origin:top;transition:transform .7s}.envelope:after{content:"";position:absolute;inset:0;background:#dfb9b8;clip-path:polygon(0 100%,0 0,50% 58%,100% 0,100% 100%);z-index:2}.seal{position:absolute;z-index:4;left:50%;top:53%;transform:translate(-50%,-50%);width:37px;height:37px;border-radius:50%;background:#c47d86;color:white;display:grid;place-items:center;font-size:18px;box-shadow:0 3px 8px #80545a44}.hint{font:12px Arial,sans-serif;letter-spacing:1.5px;color:#a27d80;margin-top:17px}.letter{display:none;background:#fffdfa;border:1px solid #f0dfdb;border-radius:8px;padding:34px 28px;margin:0 auto;box-shadow:0 18px 45px #9e737322;animation:rise .7s ease both}.letter.show{display:block}.letter h2{font-size:29px;font-weight:400;margin:0 0 22px;color:#a96f78}.letter p{font-size:17px;line-height:1.9;margin:0 0 15px}.sign{font-style:italic;color:#a96f78;margin-top:24px!important}.heart{font-size:20px;color:#c47d86;margin-top:8px}.ask{border:1px solid #d9aeb0;background:#f8e9e8;color:#875d64;border-radius:30px;padding:13px 24px;font:13px Arial,sans-serif;letter-spacing:.5px;cursor:pointer;margin-top:18px;transition:.2s}.ask:hover{background:#efd5d4;transform:translateY(-2px)}.reply{min-height:25px;font:13px Arial,sans-serif;color:#a16f78;margin-top:15px}.tiny{font:11px Arial,sans-serif;color:#b49a98;margin-top:28px;letter-spacing:1px}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}.float{position:fixed;color:#d5a3a4;opacity:.5;pointer-events:none;animation:drift 7s ease-in-out infinite}.f1{left:9%;top:18%;font-size:22px}.f2{right:10%;top:25%;font-size:16px;animation-delay:1s}.f3{left:15%;bottom:15%;font-size:15px;animation-delay:2s}.f4{right:14%;bottom:13%;font-size:24px;animation-delay:3s}@keyframes drift{50%{transform:translateY(-13px) rotate(8deg)}}
+@media(max-width:420px){.letter{padding:28px 21px}.letter p{font-size:16px}}
+
+.gate{position:fixed;inset:0;z-index:20;display:grid;place-items:center;padding:24px;background:linear-gradient(145deg,#f8eeeb,#f3e2e1)}
+.gate-card{width:min(100%,370px);padding:36px 26px;background:#fffdfa;border:1px solid #f0dfdb;border-radius:14px;box-shadow:0 18px 45px #9e737322;text-align:center}
+.gate-card h1{font-size:30px;font-weight:400;color:#a96f78;margin:0 0 10px}.gate-card p{font:14px/1.7 Arial,sans-serif;color:#927c7d;margin:0 0 22px}
+.gate-card input{width:100%;padding:14px;border:1px solid #e5caca;border-radius:9px;background:#fffaf8;text-align:center;font:18px Arial,sans-serif;letter-spacing:5px;color:#59464a;outline:none}
+.gate-card button{margin-top:14px;width:100%;border:0;border-radius:30px;padding:14px;background:#c47d86;color:white;font:14px Arial,sans-serif;cursor:pointer}
+.gate-error{min-height:20px;margin-top:12px;color:#a96f78;font:12px Arial,sans-serif}
+body.locked .wrap,body.locked>.float{visibility:hidden}
+</style>
+</head>
+<body class="locked">
+<div class="gate" id="gate">
+  <div class="gate-card">
+    <div class="eyebrow">A little note, just for you</div>
+    <h1>For Bodty ♡</h1>
+    <p>This little letter is meant for someone special.<br>Enter the secret code to open it.</p>
+    <form id="unlock-form">
+      <input id="secret-code" type="password" inputmode="numeric" autocomplete="off" placeholder="••••" aria-label="Secret code" maxlength="12">
+      <button type="submit">Unlock my letter ♡</button>
+    </form>
+    <div class="gate-error" id="gate-error" aria-live="polite"></div>
+  </div>
+</div>
+<span class="float f1">♡</span><span class="float f2">✧</span><span class="float f3">♡</span><span class="float f4">✧</span>
+<main class="wrap">
+  <div class="eyebrow">A little something, just for you</div>
+  <h1 class="title">For my Bodty ♡</h1>
+  <p class="sub">Some things are easier to say when they come from the heart.</p>
+  <input type="checkbox" id="open-toggle" aria-label="Open the letter">
+  <label class="envelope-button" for="open-toggle" role="button" tabindex="0" aria-label="Open the letter">
+    <div class="envelope"><div class="seal">♡</div></div>
+    <div class="hint">TAP TO OPEN</div>
+  </label>
+  <section class="letter" id="letter" aria-live="polite">
+    <div class="eyebrow">A note from my heart</div>
+    <h2>Dear Bodty,</h2>
+    <p>I’m truly sorry if I hurt you. That was never what I wanted, and I wish I could take away any moment that made you feel otherwise.</p>
+    <p>You mean so much to me, and I don’t want a difficult moment to matter more than all the good ones. I may not always get everything right, but I hope you know how much I care.</p>
+    <p>I miss the smiles, the laughs, and simply being okay with you. Whenever you’re ready, I’d love for us to turn the page gently.</p>
+    <p class="sign">With love, and a little hope...</p>
+    <div class="heart">♡</div>
+    <button class="ask" id="hug">Can we start with a hug?</button>
+    <div class="reply" id="reply"></div>
+  </section>
+  <div class="tiny">MADE WITH A LITTLE LOVE · JUST FOR YOU</div>
+</main>
+<script>
+document.getElementById('unlock-form').addEventListener('submit',(event)=>{
+  event.preventDefault();
+  const code=document.getElementById('secret-code').value;
+  if(code==='2104'){
+    document.getElementById('gate').style.display='none';
+    document.body.classList.remove('locked');
+  }else{
+    document.getElementById('gate-error').textContent='That isn’t the right code. Try again ♡';
+    document.getElementById('secret-code').value='';
+  }
+});
+document.getElementById('open-toggle').addEventListener('change',()=>{document.querySelector('.sub').style.display='none';});
+document.getElementById('hug').addEventListener('click',()=>{document.getElementById('reply').textContent='Sending you the biggest virtual hug. ♡';});
+</script>
+</body></html>
